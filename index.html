@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemandMart | Reverse E-Commerce Marketplace</title>
+  <meta name="description" content="A modern reverse marketplace where buyers post requirements and sellers compete with offers.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Ambient Background Glows -->
+    <!-- Ambient Background Glows Removed for Clean E-commerce Theme -->
+
+    <div id="page-loader" class="page-transition"></div>
+
+    <!-- Slide-Out Drawer and Overlay -->
+    <div id="drawer-overlay" class="drawer-overlay" onclick="window.toggleDrawer()"></div>
+    <aside id="side-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3><i class="fas fa-shopping-bag"></i> DemandMart</h3>
+            <button class="drawer-close" onclick="window.toggleDrawer()">&times;</button>
+        </div>
+        <div class="drawer-links" id="drawer-links">
+            <div class="sidebar-link" onclick="window.toggleDrawer(); navigateTo('landing')"><i class="fas fa-home"></i> Home</div>
+            <div class="sidebar-link" onclick="window.toggleDrawer(); navigateTo('my-orders')"><i class="fas fa-box"></i> My Orders</div>
+            <div class="sidebar-link" onclick="window.toggleDrawer(); navigateTo('my-bids')"><i class="fas fa-gavel"></i> My Bids</div>
+            <div class="sidebar-link" onclick="window.toggleDrawer(); navigateTo('seller-responses')"><i class="fas fa-reply-all"></i> Seller Responses</div>
+        </div>
+    </aside>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-content">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+           <button class="theme-toggle" onclick="window.toggleDrawer()" style="font-size: 1.2rem; border: none; padding: 0.5rem;"><i class="fas fa-bars"></i></button>
+           <a href="#" class="logo" id="nav-logo" onclick="navigateTo(state.user ? (state.user.role === 'buyer' ? 'buyer-dashboard' : 'seller-dashboard') : 'landing')">
+             <i class="fas fa-shopping-bag"></i>
+             DemandMart
+           </a>
+        </div>
+        <div class="search-container" id="global-search" style="display: none;">
+          <input type="text" placeholder="Search for products, vendors, or categories..." onkeyup="window.handleSearch(this.value)">
+          <button onclick="showToast('Search indexing completes tomorrow!', 'success')"><i class="fas fa-search"></i></button>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+          <div class="nav-links" id="nav-links">
+            <!-- Navigation items will be injected by JS -->
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="container" style="padding-top: 2rem;">
+      <!-- Content will be injected based on current view/route -->
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modal System -->
+    <div id="modal-overlay" class="modal-overlay">
+      <div id="modal-content" class="modal-content">
+        <!-- Content injected by JS -->
+      </div>
+    </div>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox-overlay" class="lightbox-overlay" onclick="closeLightbox()">
+      <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img id="lightbox-img" src="" alt="Full Screen Verification">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      </div>
+    </div>
+
+    <!-- VoIP Call Screen Overlay -->
+    <div id="call-screen" class="call-screen">
+       <div class="call-info">
+          <div class="call-avatar">T</div>
+          <h2 id="call-name">TechVendor</h2>
+          <p id="call-status">Calling...</p>
+       </div>
+       <div class="call-actions">
+          <button class="call-btn end-call" onclick="endCall()"><i class="fas fa-phone-slash"></i></button>
+       </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+      (function() {
+          // NOTE: REPLACE 'YOUR_PUBLIC_KEY' WITH YOUR REAL KEY FROM EMAILJS.COM
+          emailjs.init("YOUR_PUBLIC_KEY");
+      })();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
